@@ -50,44 +50,42 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero: full photo background with a dark overlay so the text stays readable */}
+      {/* Hero: soft pink background that matches the illustration, women standing along the bottom */}
       <section className="relative overflow-hidden">
-        <div className="relative isolate flex min-h-[560px] items-center lg:min-h-[620px]">
-          <img
-            src="/images/hero-women.webp"
-            srcSet="/images/hero-women-sm.webp 1000w, /images/hero-women.webp 2400w"
-            sizes="100vw"
-            alt={t('home.heroAlt')}
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_30%]"
-            fetchPriority="high"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 via-45% to-transparent to-80% max-lg:bg-black/60" aria-hidden />
-          <div className="container-page py-16 sm:py-20">
-            <div className="max-w-xl">
-              <p className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+        <div className="relative bg-[#d8c0b4] text-zinc-950">
+          <div className="container-page grid items-center lg:min-h-[600px] lg:grid-cols-[1fr_auto]">
+            <div className="max-w-xl pt-14 sm:pt-16 lg:py-20">
+              <p className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/40 px-3 py-1 text-xs font-medium text-zinc-800">
                 <Sparkles className="size-3.5" aria-hidden /> {t('home.eyebrow')}
               </p>
-              <h1 className="text-[2.4rem] leading-[1.08] font-semibold tracking-tight text-white sm:text-[3.25rem]">
-                {t('home.titleStart')} <span className="text-white/70">{t('home.titleHighlight')}</span>
+              <h1 className="text-[2.4rem] leading-[1.08] font-semibold tracking-tight text-zinc-950 sm:text-[3.25rem]">
+                {t('home.titleStart')} <span className="text-zinc-950/55">{t('home.titleHighlight')}</span>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-[1.05rem]">{t('home.subtitle')}</p>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-800 sm:text-[1.05rem]">{t('home.subtitle')}</p>
               <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
                 <ButtonLink to="/report" variant="accent" size="lg" icon={<Send />}>
                   {t('home.ctaReport')}
                 </ButtonLink>
-                <a href="#help-now" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20">
+                <a href="#help-now" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-black/15 bg-white/50 px-5 text-sm font-medium text-zinc-900 transition hover:bg-white/70">
                   <LifeBuoy className="size-4" aria-hidden /> {t('home.ctaHelpNow')}
                 </a>
               </div>
               {!token && (
-                <p className="mt-6 text-sm text-white/75">
+                <p className="mt-6 text-sm text-zinc-800">
                   {t('home.returningTitle')}{' '}
-                  <Link to="/login?with=code" className="font-semibold text-white underline underline-offset-4 hover:text-white/90">{t('nav.track')} →</Link>
+                  <Link to="/login?with=code" className="font-semibold text-zinc-950 underline underline-offset-4 hover:text-zinc-700">{t('nav.track')} →</Link>
                 </p>
               )}
             </div>
+            <img
+              src="/images/hero-women-illustration.webp"
+              alt={t('home.heroAlt')}
+              width={500}
+              height={625}
+              className="-mx-4 mt-8 aspect-[9/5] w-[calc(100%+2rem)] max-w-none object-cover object-bottom sm:-mx-6 sm:w-[calc(100%+3rem)] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[600px] lg:w-auto lg:self-end lg:object-contain"
+              fetchPriority="high"
+            />
           </div>
-          <p className="absolute right-3 bottom-2 text-[10px] text-white/55">{t('home.photoCredit')}</p>
         </div>
         <div className="border-y border-border bg-background">
           <ul className="container-page grid grid-cols-2 gap-4 py-4 text-[13px] font-medium text-foreground md:grid-cols-4">
