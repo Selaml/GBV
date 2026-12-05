@@ -1,0 +1,348 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+/* Fonts are bundled with the site: no requests to Google or other font servers (privacy). */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/noto-sans-ethiopic';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Colour system: neutral zinc greys + one indigo accent.
+ * Every colour is a variable that changes in dark mode, so the same classes
+ * (bg-brand-50, text-brand-950 …) work in both themes.
+ *   brand    = zinc greys (600 = indigo accent)   lavender = indigo tints
+ *   accent   = amber (warnings)          sos      = red (emergency only)
+ *   cream    = page background          sand     = soft tinted surface
+ * Text/background pairs are checked for WCAG AA contrast.
+ */
+@theme inline {
+  --font-sans: 'Inter Variable', 'Noto Sans Ethiopic Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-lavender-50: var(--rose-50);
+  --color-lavender-100: var(--rose-100);
+  --color-lavender-200: var(--rose-200);
+  --color-lavender-300: var(--rose-300);
+  --color-lavender-400: var(--rose-400);
+  --color-lavender-500: var(--rose-500);
+  --color-lavender-600: var(--rose-600);
+  --color-lavender-700: var(--rose-700);
+
+  --color-accent-50: var(--peach-50);
+  --color-accent-100: var(--peach-100);
+  --color-accent-200: var(--peach-200);
+  --color-accent-300: var(--peach-300);
+  --color-accent-400: var(--peach-400);
+  --color-accent-500: var(--peach-500);
+  --color-accent-600: var(--peach-600);
+  --color-accent-700: var(--peach-700);
+
+  --color-sos-50: var(--sos-50);
+  --color-sos-100: var(--sos-100);
+  --color-sos-500: var(--sos-500);
+  --color-sos-600: var(--sos-600);
+  --color-sos-700: var(--sos-700);
+
+  --color-cream: var(--background);
+  --color-sand: var(--muted);
+  --color-ink: #1e1b2e;
+
+  --shadow-soft: var(--shadow-soft-value);
+  --shadow-glow: var(--shadow-glow-value);
+
+  /* shadcn tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light theme: neutral zinc greys + one indigo accent (buttons, links). Red only for emergencies. */
+:root {
+  --radius: 0.5rem;
+
+  --brand-50: #fafafa;
+  --brand-100: #f4f4f5;
+  --brand-200: #e4e4e7;
+  --brand-300: #d4d4d8;
+  --brand-400: #a1a1aa;
+  --brand-500: #71717a;
+  --brand-600: #4f46e5;
+  --brand-700: #3f3f46;
+  --brand-800: #27272a;
+  --brand-900: #18181b;
+  --brand-950: #09090b;
+
+  --rose-50: #eef2ff;
+  --rose-100: #e0e7ff;
+  --rose-200: #c7d2fe;
+  --rose-300: #a5b4fc;
+  --rose-400: #818cf8;
+  --rose-500: #4f46e5;
+  --rose-600: #4f46e5;
+  --rose-700: #4338ca;
+
+  --peach-50: #fffbeb;
+  --peach-100: #fef3c7;
+  --peach-200: #fde68a;
+  --peach-300: #fcd34d;
+  --peach-400: #fbbf24;
+  --peach-500: #f59e0b;
+  --peach-600: #b45309;
+  --peach-700: #92400e;
+
+  --sos-50: #fef2f2;
+  --sos-100: #fee2e2;
+  --sos-500: #dc2626;
+  --sos-600: #b91c1c;
+  --sos-700: #991b1b;
+
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #a5b4fc;
+  --chart-1: #4f46e5;
+  --chart-2: #818cf8;
+  --chart-3: #a1a1aa;
+  --chart-4: #c7d2fe;
+  --chart-5: #3f3f46;
+
+  --sidebar: #fafafa;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #4f46e5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f0f2;
+  --sidebar-accent-foreground: #09090b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #a5b4fc;
+
+  --shadow-soft-value: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-glow-value: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.dark {
+  --brand-50: #111113;
+  --brand-100: #18181b;
+  --brand-200: #27272a;
+  --brand-300: #3f3f46;
+  --brand-400: #71717a;
+  --brand-500: #a1a1aa;
+  --brand-600: #a5b4fc;
+  --brand-700: #d4d4d8;
+  --brand-800: #e4e4e7;
+  --brand-900: #f4f4f5;
+  --brand-950: #fafafa;
+
+  --rose-50: #16172e;
+  --rose-100: #1e1f45;
+  --rose-200: #2b2d63;
+  --rose-300: #3b3f8a;
+  --rose-400: #818cf8;
+  --rose-500: #5b5bd6;
+  --rose-600: #a5b4fc;
+  --rose-700: #c7d2fe;
+
+  --peach-50: #1c170b;
+  --peach-100: #2b220d;
+  --peach-200: #453510;
+  --peach-300: #fcd34d;
+  --peach-400: #fbbf24;
+  --peach-500: #fcd34d;
+  --peach-600: #fcd34d;
+  --peach-700: #fde68a;
+
+  --sos-50: #2a1111;
+  --sos-100: #3f1515;
+  --sos-500: #dc2626;
+  --sos-600: #b91c1c;
+  --sos-700: #fca5a5;
+
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #5b5bd6;
+  --primary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #6366f1;
+  --chart-1: #818cf8;
+  --chart-2: #a5b4fc;
+  --chart-3: #71717a;
+  --chart-4: #c7d2fe;
+  --chart-5: #d4d4d8;
+
+  --sidebar: #0c0c0e;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #5b5bd6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #18181b;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #1f1f23;
+  --sidebar-ring: #6366f1;
+
+  --shadow-soft-value: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-glow-value: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Compact scale: every size and spacing in the site follows this. */
+    font-size: 15px;
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: 'cv11', 'ss03';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-foreground;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  ::selection {
+    @apply bg-rose-100;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-foreground;
+  }
+  .hint {
+    @apply mt-1.5 text-xs text-muted-foreground;
+  }
+  .input {
+    @apply h-9 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground shadow-xs transition outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  textarea.input {
+    @apply h-auto py-2;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-xs font-medium;
+  }
+  .prose-simple p {
+    @apply mb-3;
+  }
+  .prose-simple ul {
+    @apply mb-3 list-disc space-y-1.5 pl-5;
+  }
+  /* Hero background: plain, with a faint dotted grid that fades out. */
+  .bg-hero {
+    background-color: var(--background);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 0);
+    background-size: 22px 22px;
+    mask-image: none;
+  }
+  /* The main action: the accent colour, flat. */
+  .bg-cta {
+    background-color: var(--primary);
+  }
+  /* Secondary part of a headline, in grey (Vercel style). */
+  .text-gradient {
+    color: var(--muted-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
